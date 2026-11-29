@@ -62,7 +62,7 @@ const String appCurrencyCode = 'USD';
 /// User-facing app name. Read by `MaterialApp.title` and by the splash
 /// screen — change it here once and both update. Should be the brand name,
 /// in the app's chosen locale if that matters (e.g. "Träna" vs "Train").
-const String appTitle = 'My App';
+const String appTitle = 'رزآپ';
 
 /// Lightweight bundled strings that the AI should not inline. Everything
 /// else (button text, empty-state copy, toast messages) is written directly
