@@ -75,18 +75,29 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
           ]),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        tooltip: 'نوشتن پست جدید', onPressed: () => _open(context, const _ComposePage()),
-        icon: const Icon(Icons.edit_outlined), label: const Text('پست جدید')),
       body: SafeArea(child: DecoratedBox(
         decoration: BoxDecoration(gradient: LinearGradient(begin: AlignmentDirectional.topStart, end: AlignmentDirectional.bottomEnd,
           colors: [scheme.primaryContainer, scheme.surface, scheme.secondaryContainer])),
         child: Column(children: [
           Padding(padding: const EdgeInsets.all(AppSpacing.base), child: ProfileSurface(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Semantics(header: true, child: Text('با هم، نزدیک‌تر', style: Theme.of(context).textTheme.headlineSmall)),
-              const SizedBox(height: AppSpacing.xs),
-              Text('داستانت را بگو؛ آدم‌های تازه پیدا کن.', style: Theme.of(context).textTheme.bodyMedium),
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  decoration: BoxDecoration(color: scheme.secondaryContainer, borderRadius: AppRadii.mdAll),
+                  child: Icon(Icons.forum_outlined, color: scheme.onSecondaryContainer)),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Semantics(header: true, child: Text('با هم، نزدیک‌تر', style: Theme.of(context).textTheme.headlineSmall)),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text('داستانت را بگو؛ آدم‌های تازه پیدا کن.', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                ])),
+              ]),
+              const SizedBox(height: AppSpacing.base),
+              SizedBox(width: double.infinity, child: FilledButton.icon(
+                style: FilledButton.styleFrom(minimumSize: const Size(0, AppSpacing.minTapTarget)),
+                onPressed: () => _open(context, const _ComposePage()),
+                icon: const Icon(Icons.edit_outlined), label: const Text('پست جدید'))),
               ExpansionTile(tilePadding: EdgeInsets.zero, title: const Text('راهنمای جامعه'), children: [
                 Text(AppmuseProductStrings.text('community.browse_content')),
                 ref.watch(communitySettingsProvider).when(
@@ -103,7 +114,7 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
           Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base), child: SearchField(
             hint: 'جست‌وجوی متن پست یا نام کاربر',
             onChangedDebounced: (q) { if (mounted) setState(() => _query = q.trim()); })),
-          SingleChildScrollView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(AppSpacing.md), child: Row(children: [
+          SingleChildScrollView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(AppSpacing.base), child: Row(children: [
             _filter('following', const Text('خانه · دنبال‌شده‌ها')),
             _filter('all', Text(AppmuseProductStrings.text('feature.community.nav'))),
             _filter('users', const Text('کاربران')),
@@ -135,7 +146,16 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
   }
   Widget _filter(String value, Widget label) => Padding(
     padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-    child: ChoiceChip(label: label, selected: _mode == value, onSelected: (_) => setState(() => _mode = value)));
+    child: ChoiceChip(label: label, selected: _mode == value,
+      avatar: Icon(switch (value) {
+        'following' => Icons.people_outline,
+        'users' => Icons.person_search_outlined,
+        'saved' => Icons.bookmark_outline,
+        'mine' => Icons.person_outline,
+        _ => Icons.explore_outlined,
+      }),
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      onSelected: (_) => setState(() => _mode = value)));
   Widget _empty(String title, String description) => _RefreshEmpty(
     onRefresh: () async => ref.read(communityProvider.notifier).refresh(),
     child: EmptyStateCard(icon: Icons.forum_outlined, title: title, description: description,

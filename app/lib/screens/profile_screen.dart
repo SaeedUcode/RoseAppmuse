@@ -10,7 +10,7 @@ import '../providers/auth_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../services/api_client.dart';
-import '../design/spacing.dart';
+import '../design/design.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds regenerate them as catalog lookups.
@@ -75,43 +75,44 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return InputDecoration(
       labelText: label,
       hintText: hint,
-      labelStyle: TextStyle(color: AppColors.onGlass.withValues(alpha: 0.7)),
-      hintStyle: TextStyle(color: AppColors.onGlass.withValues(alpha: 0.3)),
-      prefixIcon: Icon(icon, color: AppColors.onGlass.withValues(alpha: 0.6), size: 20),
+      labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.onGlass),
+      hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.onGlass.withValues(alpha: 0.85)),
+      prefixIcon: Icon(icon, color: AppColors.onGlass, size: AppSpacing.lg),
       suffixIcon: suffixIcon,
       filled: true,
       fillColor: AppColors.onGlass.withValues(alpha: 0.08),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+      contentPadding: const EdgeInsets.all(AppSpacing.base),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppRadii.smAll,
         borderSide: BorderSide(color: AppColors.onGlass.withValues(alpha: 0.12), width: 1),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppRadii.smAll,
         borderSide: BorderSide(color: AppColors.onGlass.withValues(alpha: 0.3), width: 1),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppRadii.smAll,
         borderSide: BorderSide(color: AppColors.error.withValues(alpha: 0.6), width: 1),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppRadii.smAll,
         borderSide: BorderSide(color: AppColors.error, width: 1),
       ),
-      errorStyle: TextStyle(color: AppColors.error),
+      errorStyle: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.error),
     );
   }
 
   Widget _glassCard({required Widget child, EdgeInsets? padding}) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: AppRadii.lgAll,
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
           padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
           decoration: BoxDecoration(
             color: AppColors.onGlass.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppRadii.lgAll,
+            boxShadow: AppShadows.md,
             border: Border.all(
               color: AppColors.onGlass.withValues(alpha: 0.2),
               width: 1,
@@ -142,8 +143,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         height: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             // Darkened stops (not the raw brand pair): ~35 onGlass (white)
             // texts/icons paint on this backdrop — the raw primary→secondary
             // gradient collapses to ~1.7:1 on a light palette (round-2 review).
@@ -153,12 +154,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         child: Stack(
           children: [
             // ── Decorative Blurred Orbs ─────────────────────────
-            Positioned(
-              top: -80,
-              right: -50,
+            PositionedDirectional(
+              top: -AppSpacing.xxl,
+              end: -AppSpacing.xxl,
               child: Container(
-                width: 220,
-                height: 220,
+                width: AppSpacing.xxl * 5,
+                height: AppSpacing.xxl * 5,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
@@ -170,12 +171,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
             ),
-            Positioned(
-              bottom: 120,
-              left: -70,
+            PositionedDirectional(
+              bottom: AppSpacing.xxl * 3,
+              start: -AppSpacing.xxl,
               child: Container(
-                width: 200,
-                height: 200,
+                width: AppSpacing.xxl * 4,
+                height: AppSpacing.xxl * 4,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
@@ -187,12 +188,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
             ),
-            Positioned(
-              top: 300,
-              right: -30,
+            PositionedDirectional(
+              top: AppSpacing.xxl * 6,
+              end: -AppSpacing.xl,
               child: Container(
-                width: 150,
-                height: 150,
+                width: AppSpacing.xxl * 3,
+                height: AppSpacing.xxl * 3,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
@@ -211,36 +212,31 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                 child: Column(
                   children: [
-                    const SizedBox(height: 40),
-
-                    // ── Header ──────────────────────────────────────
-                    Icon(
-                      Icons.person_outline_rounded,
-                      color: AppColors.onGlass.withValues(alpha: 0.9),
-                      size: 40,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      _chromeProfile,
-                      style: TextStyle(
-                        color: AppColors.onGlass,
-                        fontSize: 28,
-                        fontWeight: FontWeight.w700,
+                    const SizedBox(height: AppSpacing.xl),
+                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        decoration: BoxDecoration(
+                          color: AppColors.onGlass.withValues(alpha: 0.14),
+                          borderRadius: AppRadii.mdAll,
+                          border: Border.all(color: AppColors.onGlass.withValues(alpha: 0.3)),
+                        ),
+                        child: const Icon(Icons.person_outline_rounded, color: AppColors.onGlass),
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      _chromeManageYourAccount,
-                      style: TextStyle(
-                        color: AppColors.onGlass.withValues(alpha: 0.6),
-                        fontSize: 15,
-                      ),
-                    ),
+                      const SizedBox(width: AppSpacing.base),
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Semantics(header: true, child: Text(_chromeProfile,
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: AppColors.onGlass))),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(_chromeManageYourAccount,
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.onGlass)),
+                      ])),
+                    ]),
                     const SizedBox(height: AppSpacing.xl),
 
                     // ── Avatar & Info Glass Card ────────────────────
                     _glassCard(
-                      padding: const EdgeInsets.all(28),
+                      padding: const EdgeInsets.all(AppSpacing.lg),
                       child: Column(
                         children: [
                           // Avatar with glass ring
@@ -255,26 +251,22 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             child: AvatarCircle(
                               name: userName,
-                              radius: 44,
+                              radius: AppSpacing.xxl,
                               imageUrl: userAvatar,
                             ),
                           ),
                           const SizedBox(height: AppSpacing.base),
                           Text(
                             userName,
-                            style: const TextStyle(
-                              color: AppColors.onGlass,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: AppColors.onGlass),
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
                             userEmail,
-                            style: TextStyle(
-                              color: AppColors.onGlass.withValues(alpha: 0.6),
-                              fontSize: 14,
-                            ),
+                            textAlign: TextAlign.center,
+                            textDirection: TextDirection.ltr,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.onGlass),
                           ),
                         ],
                       ),
@@ -288,10 +280,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         children: [
                           Text(
                             _chromeEditName,
-                            style: TextStyle(
-                              color: AppColors.onGlass.withValues(alpha: 0.9),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              color: AppColors.onGlass,
                             ),
                           ),
                           const SizedBox(height: AppSpacing.base),
@@ -351,10 +341,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               children: [
                                 Text(
                                   _chromeChangePassword,
-                                  style: TextStyle(
-                                    color: AppColors.onGlass.withValues(alpha: 0.9),
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
+                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    color: AppColors.onGlass,
                                   ),
                                 ),
                                 Icon(
@@ -362,13 +350,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                       ? Icons.keyboard_arrow_up
                                       : Icons.keyboard_arrow_down,
                                   color: AppColors.onGlass.withValues(alpha: 0.6),
-                                  size: 22,
+                                  size: AppSpacing.lg,
                                 ),
                               ],
                             ),
                           ),
                           if (_showPasswordSection) ...[
-                            const SizedBox(height: 20),
+                            const SizedBox(height: AppSpacing.lg),
                             TextFormField(
                               controller: _currentPasswordController,
                               obscureText: _obscureCurrentPassword,
@@ -414,9 +402,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: AppSpacing.lg),
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppRadii.smAll,
                               child: BackdropFilter(
                                 filter:
                                     ImageFilter.blur(sigmaX: 10, sigmaY: 10),
@@ -440,7 +428,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                       elevation: 0,
                                       shape: RoundedRectangleBorder(
                                         borderRadius:
-                                            BorderRadius.circular(12),
+                                            AppRadii.smAll,
                                         side: BorderSide(
                                           color: AppColors.onGlass.withValues(alpha: 0.2),
                                         ),
@@ -448,10 +436,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     ),
                                     child: Text(
                                       _chromeUpdatePassword,
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.onGlass),
                                     ),
                                   ),
                                 ),
@@ -463,17 +448,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ),
                     const SizedBox(height: AppSpacing.lg),
 
-                    // AI: Add app-specific profile sections here
-
                     // ── Settings Button (theme switcher, about) ──────
                     if (AppConfig.includeSettingsTab) ...[
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: AppRadii.smAll,
                         child: BackdropFilter(
                           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                           child: SizedBox(
                             width: double.infinity,
-                            height: 52,
+                            height: AppSpacing.minTapTarget,
                             child: ElevatedButton(
                               onPressed: () => context.push('/settings'),
                               style: ElevatedButton.styleFrom(
@@ -481,7 +464,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 foregroundColor: AppColors.onGlass,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: AppRadii.smAll,
                                   side: BorderSide(
                                     color: AppColors.onGlass.withValues(alpha: 0.25),
                                   ),
@@ -489,10 +472,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               ),
                               child: Text(
                                 _chromeSettings,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.onGlass),
                               ),
                             ),
                           ),
@@ -503,12 +483,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
                     // ── Logout Button ────────────────────────────────
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: AppRadii.smAll,
                       child: BackdropFilter(
                         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                         child: SizedBox(
                           width: double.infinity,
-                          height: 52,
+                          height: AppSpacing.minTapTarget,
                           child: ElevatedButton(
                             onPressed: _handleLogout,
                             style: ElevatedButton.styleFrom(
@@ -516,7 +496,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               foregroundColor: AppColors.onGlass,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: AppRadii.smAll,
                                 side: BorderSide(
                                   color: AppColors.error.withValues(alpha: 0.4),
                                 ),
@@ -524,16 +504,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             child: Text(
                               _chromeLogout,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: Theme.of(context).textTheme.labelLarge?.copyWith(color: AppColors.onGlass),
                             ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: AppSpacing.xl),
                   ],
                 ),
               ),

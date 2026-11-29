@@ -38,8 +38,6 @@ const String _chromeYoullNeedToLogInAgain = 'برای دسترسی به داده
 ///
 /// Routed at `/settings`. Link from profile via a "تنظیمات" tile.
 ///
-/// NOTE FOR AI: the copy below is in ENGLISH as the neutral default. During
-/// Todo 2 you MUST translate these strings to match the app's chosen
 /// language (see `lib/theme/app_locale.dart`). Same goes for every other
 /// template string you retain — never ship English copy in a non-English
 /// app.

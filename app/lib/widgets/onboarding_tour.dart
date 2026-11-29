@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/first_launch_provider.dart';
-import '../theme/app_theme.dart';
-import '../design/spacing.dart';
+import '../design/design.dart';
+import '../design/design_profile.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds rewrite them to catalog getters. The label parameters
@@ -98,11 +97,12 @@ class _OnboardingTourState extends ConsumerState<OnboardingTour> {
     final isLast = _page == widget.pages.length - 1;
 
     return Scaffold(
+      backgroundColor: scheme.primaryContainer,
       body: SafeArea(
         child: Column(
           children: [
             Align(
-              alignment: Alignment.topRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: () => _finish(),
                 child: Text(widget.skipLabel ?? _chromeSkip),
@@ -123,24 +123,27 @@ class _OnboardingTourState extends ConsumerState<OnboardingTour> {
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: SizedBox(
                 width: double.infinity,
-                height: 52,
+                // Allow the label to grow with the user's text size.
+
                 child: FilledButton(
                   onPressed: () async {
                     if (isLast) {
                       await _finish();
                     } else {
                       await _controller.nextPage(
-                        duration: const Duration(milliseconds: 280),
-                        curve: Curves.easeOutCubic,
+                        duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.standard,
+                        curve: AppMotion.standardCurve,
                       );
                     }
                   },
                   style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    minimumSize: const Size(0, AppSpacing.minTapTarget),
+                    padding: const EdgeInsets.all(AppSpacing.base),
+                    shape: RoundedRectangleBorder(borderRadius: AppRadii.mdAll),
                   ),
                   child: Text(
                     isLast ? (widget.finishLabel ?? _chromeGetStarted) : (widget.nextLabel ?? _chromeNext),
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.onPrimary),
                   ),
                 ),
               ),
@@ -161,57 +164,37 @@ class _TourPageView extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final accent = page.accent ?? scheme.primary;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 148,
-            height: 148,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [accent, accent.withValues(alpha: 0.65)],
+    final theme = Theme.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(gradient: LinearGradient(
+        begin: AlignmentDirectional.topStart,
+        end: AlignmentDirectional.bottomEnd,
+        colors: [scheme.primaryContainer, scheme.surface, scheme.secondaryContainer],
+      )),
+      child: Center(child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: ProfileSurface(child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: scheme.secondaryContainer,
+                borderRadius: AppRadii.xlAll,
+                border: Border.all(color: accent.withValues(alpha: 0.4)),
+                boxShadow: AppShadows.md,
               ),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: accent.withValues(alpha: 0.28),
-                  blurRadius: 28,
-                  offset: const Offset(0, 10),
-                ),
-              ],
+              child: Icon(page.icon, color: scheme.onSecondaryContainer, size: AppSpacing.xxl),
             ),
-            child: Icon(page.icon, color: Colors.white, size: 64),
-          ).animate(key: ValueKey(page.title)).scale(
-                begin: const Offset(0.7, 0.7),
-                end: const Offset(1, 1),
-                duration: 380.ms,
-                curve: Curves.easeOutBack,
-              ),
-          const SizedBox(height: AppSpacing.xl),
-          Text(
-            page.title,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.onBackground,
-                ),
-          ).animate(key: ValueKey('t-${page.title}')).fadeIn(delay: 100.ms, duration: 280.ms),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            page.description,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: AppColors.textSecondary,
-                  height: 1.5,
-                ),
-          ).animate(key: ValueKey('d-${page.title}')).fadeIn(delay: 180.ms, duration: 320.ms),
-        ],
-      ),
+            const SizedBox(height: AppSpacing.xl),
+            Semantics(header: true, child: Text(page.title, textAlign: TextAlign.center,
+              style: theme.textTheme.headlineMedium?.copyWith(color: scheme.onSurface))),
+            const SizedBox(height: AppSpacing.base),
+            Text(page.description, textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant, height: 1.6)),
+          ]),
+        )),
+      )),
     );
   }
 }
@@ -229,14 +212,14 @@ class _PageIndicator extends StatelessWidget {
       children: [
         for (var i = 0; i < count; i++)
           AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOut,
-            width: i == current ? 24 : 8,
+            duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.quick,
+            curve: AppMotion.standardCurve,
+            width: i == current ? AppSpacing.lg : AppSpacing.sm,
             height: AppSpacing.sm,
             margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
             decoration: BoxDecoration(
               color: i == current ? activeColor : activeColor.withValues(alpha: 0.25),
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: AppRadii.pill,
             ),
           ),
       ],

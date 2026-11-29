@@ -30,12 +30,12 @@ describe('community real HTTP capabilities', () => {
     const created = await post(owner.token);
     expect(created.text).toBe('پست آزمایشی رزآپ');
     expect(created.userId).toBe(owner.id);
-    const updated = await request(app).post('/community/actions/manage_own_posts').set(key()).auth(owner.token, { type: 'bearer' }).send({ operation: 'update', postId: created.id, text: 'ویرایش واقعی' });
+    const updated = await request(app).post('/community/actions/manage_own_posts').set(key()).auth(owner.token, { type: 'bearer' }).send({ operation: 'update', postId: created.id, text: 'ویرایش واقعی' }).expect(200);
     expect(updated.status).toBe(200);
     expect(updated.body.text).toBe('ویرایش واقعی');
     for (const operation of ['update', 'delete']) {
-      expect((await request(app).post('/community/actions/manage_own_posts').set(key()).auth(stranger.token, { type: 'bearer' }).send({ operation, postId: created.id, text: 'غیرمجاز' })).status).toBe(403);
-      expect((await request(app).post('/community/actions/manage_own_posts').set(key()).send({ operation, postId: created.id, text: 'غیرمجاز' })).status).toBe(401);
+      expect((await request(app).post('/community/actions/manage_own_posts').set(key()).auth(stranger.token, { type: 'bearer' }).send({ operation, postId: created.id, text: 'غیرمجاز' }).expect(403)).status).toBe(403);
+      expect((await request(app).post('/community/actions/manage_own_posts').set(key()).send({ operation, postId: created.id, text: 'غیرمجاز' }).expect(401)).status).toBe(401);
     }
     expect((await prisma.communityPost.findUnique({ where: { id: created.id } }))?.text).toBe('ویرایش واقعی');
     expect((await action('manage_own_posts', owner.token).send({ operation: 'delete', postId: created.id })).status).toBe(200);
@@ -51,11 +51,11 @@ describe('community real HTTP capabilities', () => {
     const comment = await action('interact', author.token).send({ operation: 'comment', postId: created.id, text: 'نظر برای گزارش' });
     expect(comment.status).toBe(201);
     for (const target of [{ postId: created.id }, { commentId: comment.body.id }]) {
-      const res = await request(app).post('/community/actions/report_content').set(key()).auth(reporter.token, { type: 'bearer' }).send({ ...target, reason: 'محتوای نامناسب' });
+      const res = await request(app).post('/community/actions/report_content').set(key()).auth(reporter.token, { type: 'bearer' }).send({ ...target, reason: 'محتوای نامناسب' }).expect(201);
       expect(res.status).toBe(201);
       expect(res.body).toMatchObject({ userId: reporter.id, reason: 'محتوای نامناسب', status: 'pending', ...target });
       expect(await prisma.communityReport.findUnique({ where: { id: res.body.id } })).not.toBeNull();
-      expect((await request(app).post('/community/actions/report_content').set(key()).send({ ...target, reason: 'محتوای نامناسب' })).status).toBe(401);
+      expect((await request(app).post('/community/actions/report_content').set(key()).send({ ...target, reason: 'محتوای نامناسب' }).expect(401)).status).toBe(401);
     }
   });
 
@@ -69,12 +69,12 @@ describe('community real HTTP capabilities', () => {
     const created = await post(ordinary.token);
     const report = await action('report_content', ordinary.token).send({ postId: created.id, reason: 'درخواست بررسی' });
     expect(report.status).toBe(201);
-    const allowed = await request(app).post('/community/actions/administer_app').set(key()).auth(junior.token, { type: 'bearer' }).send({ operation: 'reports' });
+    const allowed = await request(app).post('/community/actions/administer_app').set(key()).auth(junior.token, { type: 'bearer' }).send({ operation: 'reports' }).expect(200);
     expect(allowed.status).toBe(200);
     expect(allowed.body.items.some((r: { id: string }) => r.id === report.body.id)).toBe(true);
     expect(JSON.stringify(allowed.body)).not.toMatch(/passwordHash|refreshToken|emailVerifyToken/);
-    expect((await request(app).post('/community/actions/administer_app').set(key()).auth(ordinary.token, { type: 'bearer' }).send({ operation: 'reports' })).status).toBe(403);
-    expect((await request(app).post('/community/actions/administer_app').set(key()).send({ operation: 'reports' })).status).toBe(401);
+    expect((await request(app).post('/community/actions/administer_app').set(key()).auth(ordinary.token, { type: 'bearer' }).send({ operation: 'reports' }).expect(403)).status).toBe(403);
+    expect((await request(app).post('/community/actions/administer_app').set(key()).send({ operation: 'reports' }).expect(401)).status).toBe(401);
     expect((await action('administer_app', junior.token).send({ operation: 'ban', targetId: ordinary.id, banned: true })).status).toBe(403);
     expect((await action('administer_app', senior.token).send({ operation: 'role', targetId: ordinary.id, role: 'admin' })).status).toBe(403);
     expect((await action('administer_app', senior.token).send({ operation: 'update_profile', targetId: root.id, name: 'غیرمجاز' })).status).toBe(403);

@@ -127,7 +127,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       ],
 
       // ── Welcome / first-launch onboarding tour ───────────────────────
-      // AI: update the TourPage list below during Todo 2 so the 3-4 cards
       // describe the user's actual app features. Copy MUST be in the
       // app's chosen language (see `lib/theme/app_locale.dart`). Omitted
       // entirely when AppConfig.includeWelcome is false (utility/game).
@@ -191,7 +190,6 @@ final routerProvider = Provider<GoRouter>((ref) {
 // Auto-reads the app's title from `MaterialApp.title`, so renaming the app
 // propagates to the splash without separate edits. `AnimatedSplash` paints
 // a gradient bg, monogrammed logo, and tagline — much more polished than
-// the old plain-text splash. AI: pass a `tagline` during Todo 2 for extra
 // wow (one short line in the app's locale language).
 
 class _SplashScreen extends ConsumerWidget {

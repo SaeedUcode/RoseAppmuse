@@ -30,7 +30,6 @@ class MainShell extends StatelessWidget {
 
   final Widget child;
 
-  // AI: Configure your app tabs below (minimum 2 required for archetypes
   // with bottom-nav). Utility + game archetypes set AppConfig.bottomNavEnabled
   // to false and MainShell renders the child directly — tabs are ignored.
   // Conditionals on AppConfig flags keep CRUD behavior identical to today
