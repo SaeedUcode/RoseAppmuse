@@ -1,0 +1,36 @@
+# Environment
+.env
+.env.local
+
+# Generated archives
+*.zip
+
+# Dependencies
+node_modules/
+.dart_tool/
+
+# Build
+build/
+dist/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Generated
+*.g.dart
+*.freezed.dart
+!app/lib/objectbox.g.dart
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Platform internal
+.appbuilder/
+
+# JVM crash artifacts (Gradle/Kotlin daemon OOM dumps).
+# ADR-0013 disables HeapDump at JVM-config level, but if a plugin re-enables
+# it we don't want a 400+ MB hprof to land in git history.
+*.hprof
+hs_err_pid*.log
+core.*

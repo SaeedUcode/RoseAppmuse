@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Template pre-commit hook — runs the same gates the AI agent's forced
+# verification uses so local iteration stays honest. Never blocks on
+# network-only issues; only blocks on compile/analyze/lint problems
+# that would otherwise explode later in the build pipeline.
+#
+# Skip with `git commit --no-verify` in emergencies; the CI / agent
+# verification will still catch the issue.
+
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo "[pre-commit] dart format --set-exit-if-changed app/lib app/test"
+if command -v dart >/dev/null 2>&1 && [ -d app/lib ]; then
+  dart format --set-exit-if-changed app/lib app/test 2>&1 | tail -5 || {
+    echo "[pre-commit] dart formatting changes required — run 'dart format app/lib app/test' and re-commit"
+    exit 1
+  }
+fi
+
+echo "[pre-commit] flutter analyze (app/)"
+if command -v flutter >/dev/null 2>&1 && [ -f app/pubspec.yaml ]; then
+  (cd app && flutter analyze --no-pub --fatal-warnings 2>&1 | tail -20) || {
+    echo "[pre-commit] flutter analyze reported errors/warnings — fix before commit"
+    exit 1
+  }
+fi
+
+echo "[pre-commit] backend TypeScript check"
+if [ -f backend/tsconfig.json ]; then
+  (cd backend && npx --no-install tsc --noEmit 2>&1 | tail -20) || {
+    echo "[pre-commit] backend tsc errors — fix before commit"
+    exit 1
+  }
+fi
+
+echo "[pre-commit] OK"

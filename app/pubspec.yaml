@@ -1,0 +1,89 @@
+name: app
+description: A new Flutter project.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.4.0
+  go_router: ^14.0.0
+  dio: ^5.4.0
+  flutter_secure_storage: ^9.0.0
+  image_picker: ^1.0.0
+  # Offline/local-first (ObjectBox) is OPT-IN, not shipped by default — a
+  # network-only app should not carry a native DB it never uses. To add offline
+  # support, apply the recipe at /opt/offline-recipe/ (see its README): it adds
+  # objectbox + objectbox_flutter_libs + path + path_provider here, drops in the
+  # data/offline layer, and wires the ObjectBox bootstrap in main.dart.
+  # Fas 3.3 — google_fonts dropped. The template ships Inter as bundled assets
+  # (see `flutter.fonts` below) which gives offline-first fonts without the
+  # ~1.2MB google_fonts dep + runtime googleapis fetches. Agents that genuinely
+  # need a different font can re-add the dependency, but the default path is
+  # zero-network-fonts.
+  flutter_animate: ^4.5.0
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+  connectivity_plus: ^6.0.5
+  intl: ^0.20.2
+  timeago: ^3.7.0
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # build_runner + objectbox_generator are part of the opt-in offline recipe
+  # (/opt/offline-recipe/) — re-added there only when offline support is wanted.
+  flutter_native_splash: ^2.4.0
+  image: ^4.3.0
+
+# flutter_native_splash config — AI fills this in during Todo 3 once the
+# primary brand color is known from onboarding. Keep `color` as a hex string
+# (no leading #) and set `image` to a path under `assets/brand/` if/when an
+# app icon is generated. The AI must run `dart run flutter_native_splash:create`
+# AFTER `flutter create . --platforms=android,ios` materializes the native
+# folders but BEFORE the APK build.
+flutter_native_splash:
+  color: '#1A1A1A'
+  android: true
+  ios: false
+  android_12:
+    color: '#1A1A1A'
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/inter/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/inter/Inter-Bold.ttf
+          weight: 700
+    # Per-variant DISPLAY/heading families (C2) — bundled OFL, no runtime fetch / no
+    # FOUT. Body text stays Inter for legibility; AppTypography.displayFontFamily picks
+    # one of these for headings per the onboarding designVariant (bold→Montserrat,
+    # playful→Poppins, luxury→Playfair Display). Variable fonts cover all weights in one
+    # file. Each family ships its OFL licence next to the .ttf (see assets/fonts/<f>/OFL.txt).
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/montserrat/Montserrat-Variable.ttf
+    - family: Playfair Display
+      fonts:
+        - asset: assets/fonts/playfair/PlayfairDisplay-Variable.ttf
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/poppins/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/poppins/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/poppins/Poppins-Bold.ttf
+          weight: 700
