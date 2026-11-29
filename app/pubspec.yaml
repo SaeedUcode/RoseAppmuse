@@ -32,6 +32,8 @@ dependencies:
   timeago: ^3.7.0
   flutter_localizations:
     sdk: flutter
+  share_plus: ^10.1.4
+  video_player: ^2.9.5
 
 dev_dependencies:
   flutter_test:
@@ -68,22 +70,4 @@ flutter:
           weight: 600
         - asset: assets/fonts/inter/Inter-Bold.ttf
           weight: 700
-    # Per-variant DISPLAY/heading families (C2) — bundled OFL, no runtime fetch / no
-    # FOUT. Body text stays Inter for legibility; AppTypography.displayFontFamily picks
-    # one of these for headings per the onboarding designVariant (bold→Montserrat,
-    # playful→Poppins, luxury→Playfair Display). Variable fonts cover all weights in one
-    # file. Each family ships its OFL licence next to the .ttf (see assets/fonts/<f>/OFL.txt).
-    - family: Montserrat
-      fonts:
-        - asset: assets/fonts/montserrat/Montserrat-Variable.ttf
-    - family: Playfair Display
-      fonts:
-        - asset: assets/fonts/playfair/PlayfairDisplay-Variable.ttf
-    - family: Poppins
-      fonts:
-        - asset: assets/fonts/poppins/Poppins-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/poppins/Poppins-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/poppins/Poppins-Bold.ttf
-          weight: 700
+    # DESIGN ENGINE V2 GENERATED — system families; no extra fonts.

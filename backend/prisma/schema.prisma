@@ -27,7 +27,20 @@ model User {
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
   sessions             Session[]
-  // AI: Add your app-specific relations below this line
+  bio                  String    @default("")
+  communityRole        String    @default("user")
+  posts                CommunityPost[]
+  comments             CommunityComment[]
+  following            CommunityFollow[] @relation("Following")
+  followers            CommunityFollow[] @relation("Followers")
+  reactions            CommunityReaction[]
+  bookmarks            CommunityBookmark[]
+  reports              CommunityReport[]
+  communityMedia       CommunityMedia[]
+  adminActions         CommunityAudit[]
+
+  @@index([name])
+  @@index([communityRole])
 }
 
 model Session {
@@ -43,4 +56,114 @@ model Session {
   @@index([userId])
 }
 
-// AI: Add your app-specific models below this line
+model CommunityPost {
+  id        String @id @default(uuid())
+  userId    String
+  text      String
+  mediaId   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media     CommunityMedia? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  comments  CommunityComment[]
+  reactions CommunityReaction[]
+  bookmarks CommunityBookmark[]
+  reports   CommunityReport[]
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@index([mediaId])
+}
+
+model CommunityMedia {
+  id        String @id @default(uuid())
+  userId    String
+  path      String
+  kind      String
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  posts     CommunityPost[]
+  @@index([userId])
+}
+
+model CommunityComment {
+  id        String @id @default(uuid())
+  userId    String
+  postId    String
+  text      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reports   CommunityReport[]
+  @@index([userId])
+  @@index([postId, createdAt])
+}
+
+model CommunityFollow {
+  id          String @id @default(uuid())
+  userId      String
+  targetId    String
+  createdAt   DateTime @default(now())
+  user        User @relation("Following", fields: [userId], references: [id], onDelete: Cascade)
+  target      User @relation("Followers", fields: [targetId], references: [id], onDelete: Cascade)
+  @@unique([userId, targetId])
+  @@index([targetId])
+}
+
+model CommunityReaction {
+  id        String @id @default(uuid())
+  userId    String
+  postId    String
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  @@unique([userId, postId])
+  @@index([postId])
+}
+
+model CommunityBookmark {
+  id        String @id @default(uuid())
+  userId    String
+  postId    String
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  @@unique([userId, postId])
+  @@index([postId])
+}
+
+model CommunityReport {
+  id        String @id @default(uuid())
+  userId    String
+  postId    String?
+  commentId String?
+  reason    String
+  status    String @default("pending")
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      CommunityPost? @relation(fields: [postId], references: [id], onDelete: SetNull)
+  comment   CommunityComment? @relation(fields: [commentId], references: [id], onDelete: SetNull)
+  @@index([userId])
+  @@index([postId])
+  @@index([commentId])
+  @@index([status, createdAt])
+}
+
+model CommunityAudit {
+  id        String @id @default(uuid())
+  userId    String
+  action    String
+  targetId  String
+  details   String @default("")
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model CommunitySettings {
+  id           String @id @default("public")
+  introduction String @default("به جامعهٔ رزآپ خوش آمدید")
+  rules        String @default("با احترام گفتگو کنید و حریم خصوصی دیگران را رعایت کنید.")
+  updatedAt    DateTime @updatedAt
+}

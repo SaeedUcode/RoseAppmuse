@@ -8,7 +8,7 @@ import '../design/radii.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds regenerate them as catalog lookups.
-const String _chromeProfile = 'Profile';
+const String _chromeProfile = 'پروفایل';
 
 /// Gradient header for dashboard / home screens. Renders a time-aware
 /// greeting ("Good morning", "God morgon", "Buenos días" — picks the right

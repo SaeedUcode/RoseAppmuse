@@ -1,3 +1,4 @@
+// DESIGN ENGINE V2 GENERATED — semantic palette/profile applied.
 import 'package:flutter/material.dart';
 
 import '../design/radii.dart';
@@ -9,29 +10,28 @@ import '../design/motion.dart';
 class AppColors {
   AppColors._();
 
-  // AI: Replace these colors with the user's chosen palette
-  static const primary = Color(0xFF6366F1); // <-- Change this
-  static const secondary = Color(0xFF8B5CF6); // <-- Change this
-  static const background = Color(0xFF0F172A); // <-- Change this
-  static const surface = Color(0xFF1E293B);
-  static const error = Color(0xFFEF4444);
+  static const primary = Color(0xFFFFB0CD);
+  static const secondary = Color(0xFFDDB7FF);
+  static const background = Color(0xFF120D0E);
+  static const surface = Color(0xFF201A1C);
+  static const error = Color(0xFFFFB4AB);
   // Semantic status siblings of `error` (brightness-agnostic, Tailwind-500
   // greens/ambers that pair with the indigo primary). Used by status chips in
   // the marketplace + booking starters (order/booking states), and available to
   // any generated app for success/warning affordances.
   static const success = Color(0xFF22C55E);
   static const warning = Color(0xFFF59E0B);
-  static const onPrimary = Color(0xFFFFFFFF);
-  static const onBackground = Color(0xFFF8FAFC);
-  static const onSurface = Color(0xFFE2E8F0);
-  static const textSecondary = Color(0xFF94A3B8);
+  static const onPrimary = Color(0xFF640039);
+  static const onBackground = Color(0xFFEBE0E2);
+  static const onSurface = Color(0xFFEBE0E2);
+  static const textSecondary = Color(0xFFD5C2C7);
 
   // Light-mode overrides
-  static const lightBackground = Color(0xFFF8FAFC);
-  static const lightSurface = Color(0xFFFFFFFF);
-  static const lightOnBackground = Color(0xFF0F172A);
-  static const lightOnSurface = Color(0xFF1E293B);
-  static const lightTextSecondary = Color(0xFF64748B);
+  static const lightBackground = Color(0xFFFFF4F5);
+  static const lightSurface = Color(0xFFFFFBFF);
+  static const lightOnBackground = Color(0xFF201A1C);
+  static const lightOnSurface = Color(0xFF201A1C);
+  static const lightTextSecondary = Color(0xFF514347);
 
   // Semantic token used by glass + luxury variants for foreground content
   // (text, icons, borders, fill-tints) overlaid on a saturated/dark
@@ -84,15 +84,27 @@ class AppTheme {
   /// M3 tonal richness without losing the user's chosen palette or contrast.
   static ColorScheme _scheme(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    return ColorScheme.fromSeed(seedColor: AppColors.primary, brightness: brightness).copyWith(
-      primary: AppColors.primary,
-      onPrimary: AppColors.onPrimary,
-      secondary: AppColors.secondary,
-      onSecondary: AppColors.onPrimary,
-      error: AppColors.error,
-      onError: Colors.white,
-      surface: isDark ? AppColors.surface : AppColors.lightSurface,
-      onSurface: isDark ? AppColors.onSurface : AppColors.lightOnSurface,
+    final base = ColorScheme.fromSeed(seedColor: AppColors.primary, brightness: brightness);
+    return base.copyWith(
+      primary: isDark ? const Color(0xFFFFB0CD) : const Color(0xFFB4136D),
+      onPrimary: isDark ? const Color(0xFF640039) : const Color(0xFFFFFFFF),
+      primaryContainer: isDark ? const Color(0xFF8C0053) : const Color(0xFFFFD9E4),
+      onPrimaryContainer: isDark ? const Color(0xFFFFD9E4) : const Color(0xFF3E0022),
+      secondary: isDark ? const Color(0xFFDDB7FF) : const Color(0xFF842BD2),
+      onSecondary: isDark ? const Color(0xFF490080) : const Color(0xFFFFFFFF),
+      secondaryContainer: isDark ? const Color(0xFF6900B3) : const Color(0xFFF0DBFF),
+      onSecondaryContainer: isDark ? const Color(0xFFF0DBFF) : const Color(0xFF2C0051),
+      tertiary: isDark ? const Color(0xFFF1BC96) : const Color(0xFF7E5537),
+      onTertiary: isDark ? const Color(0xFF49290E) : const Color(0xFFFFFFFF),
+      tertiaryContainer: isDark ? const Color(0xFF633E22) : const Color(0xFFFFDCC4),
+      onTertiaryContainer: isDark ? const Color(0xFFFFDCC4) : const Color(0xFF2F1400),
+      error: isDark ? const Color(0xFFFFB4AB) : const Color(0xFFBA1A1A),
+      onError: isDark ? const Color(0xFF690005) : const Color(0xFFFFFFFF),
+      surface: isDark ? const Color(0xFF201A1C) : const Color(0xFFFFFBFF),
+      onSurface: isDark ? const Color(0xFFEBE0E2) : const Color(0xFF201A1C),
+      surfaceContainerHighest: isDark ? const Color(0xFF3E3135) : const Color(0xFFF5E0E5),
+      onSurfaceVariant: isDark ? const Color(0xFFD5C2C7) : const Color(0xFF514347),
+      outline: isDark ? const Color(0xFF9D8C91) : const Color(0xFF837378),
     );
   }
 

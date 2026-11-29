@@ -10,11 +10,11 @@ import 'optimized_image.dart';
 // multi-locale builds rewrite them to catalog getters. Label parameters
 // default to null so callers omit them and the declarations decide —
 // a default parameter must be const and can never carry the getter form.
-const String _chromeTakePhoto = 'Take photo';
-const String _chromeChooseFromLibrary = 'Choose from library';
-const String _chromeRemovePhoto = 'Remove photo';
-const String _chromeCouldntUploadPhoto = 'Couldn\'t upload photo';
-const String _chromeProfilePhoto = 'Profile photo';
+const String _chromeTakePhoto = 'گرفتن عکس';
+const String _chromeChooseFromLibrary = 'انتخاب از گالری';
+const String _chromeRemovePhoto = 'حذف عکس';
+const String _chromeCouldntUploadPhoto = 'بارگذاری عکس انجام نشد';
+const String _chromeProfilePhoto = 'عکس پروفایل';
 
 /// Tappable circular avatar with an action-sheet picker (camera / gallery /
 /// remove). Handles the standard profile-photo flow so feature screens
@@ -58,7 +58,7 @@ class AvatarPicker extends StatefulWidget {
   /// result separately.
   final void Function(String url)? onUploaded;
 
-  /// Called when the user picks "Remove photo". Null hides the option.
+  /// Called when the user picks "حذف عکس". Null hides the option.
   final VoidCallback? onRemoved;
 
   final String? cameraLabel;

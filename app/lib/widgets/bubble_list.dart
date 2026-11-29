@@ -6,7 +6,7 @@ import '../design/spacing.dart';
 
 // Phrase-book chrome. Single-language builds translate this in place;
 // multi-locale builds rewrite it to a catalog getter.
-const String _chromeNoMessagesYet = 'No messages yet';
+const String _chromeNoMessagesYet = 'هنوز پیامی نیست';
 
 /// Reverse-scrolled message list for chat/messaging archetype.
 ///

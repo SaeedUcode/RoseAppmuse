@@ -7,7 +7,7 @@ import '../design/spacing.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds regenerate them as catalog lookups.
-const String _chromeNoInternetConnection = 'No internet connection';
+const String _chromeNoInternetConnection = 'اتصال اینترنت برقرار نیست';
 
 /// Thin banner that slides in above the content whenever the device loses
 /// its network link. Mounted once at the root shell (`MainShell`) so it

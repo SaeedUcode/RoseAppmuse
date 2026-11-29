@@ -1,3 +1,4 @@
+// DESIGN ENGINE V2 GENERATED — display family (Inter), body family (Inter).
 import 'package:flutter/material.dart';
 
 /// Typography scale built on the bundled Inter font family. Match these

@@ -5,7 +5,7 @@ import '../design/spacing.dart';
 
 // Phrase-book chrome. Single-language builds translate this in place;
 // multi-locale builds rewrite it to a catalog getter.
-const String _chromeSendMessage = 'Send message';
+const String _chromeSendMessage = 'ارسال پیام';
 
 /// Chat message composer with text field + optional attachment buttons
 /// + send button. Handles the async-send lifecycle so the caller

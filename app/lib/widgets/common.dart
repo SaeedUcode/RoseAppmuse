@@ -9,8 +9,8 @@ import '../design/motion.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds regenerate them as catalog lookups.
-const String _chromeTryAgain = 'Try again';
-const String _chromeLogInAgain = 'Log in again';
+const String _chromeTryAgain = 'دوباره تلاش کنید';
+const String _chromeLogInAgain = 'ورود دوباره';
 
 /// Dashboard-style stat card with icon, value, and label.
 /// Usage: StatCard(icon: Icons.people, value: '42', label: 'Users')
@@ -128,7 +128,7 @@ class ErrorCard extends StatelessWidget {
   /// Icon for the header glyph. Defaults to [Icons.error_outline].
   final IconData icon;
 
-  /// Label for the primary action button (defaults to "Try again" when
+  /// Label for the primary action button (defaults to "دوباره تلاش کنید" when
   /// [onRetry] is retry, or the variant-specific CTA for auth/validation).
   final String? actionLabel;
 

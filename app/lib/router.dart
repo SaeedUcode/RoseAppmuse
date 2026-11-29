@@ -16,6 +16,7 @@ import 'widgets/animated_splash.dart';
 import 'widgets/onboarding_tour.dart';
 import 'config/app_config.dart';
 import 'theme/app_locale.dart';
+import 'screens/community_screen.dart';
 
 const _appmuseInitialRoute = '/';
 
@@ -82,7 +83,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       // because GoRouter redirects to a route that was not registered.
       if (authState is Unauthenticated) {
         if (!AppConfig.authEnabled) {
-          return isSplash || isWelcome ? '/' : null;
+          return isSplash || isWelcome ? _appmuseInitialRoute : null;
         }
         return isAuthRoute ? null : '/auth/login';
       }
@@ -92,7 +93,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         if (AppConfig.includeWelcome && firstLaunch.loaded && !firstLaunch.seenTour) {
           return isWelcome ? null : '/welcome';
         }
-        if (isAuthRoute || isSplash || isWelcome) return '/';
+        if (isAuthRoute || isSplash || isWelcome) return _appmuseInitialRoute;
       }
 
       return null;
@@ -138,21 +139,21 @@ final routerProvider = Provider<GoRouter>((ref) {
               pages: const [
                 TourPage(
                   icon: Icons.waving_hand_rounded,
-                  title: 'Welcome',
-                  description: 'A short tour of what this app can do for you.',
+                  title: 'خوش آمدید',
+                  description: 'مروری کوتاه بر کارهایی که این برنامه می‌تواند برایتان انجام دهد.',
                 ),
                 TourPage(
                   icon: Icons.rocket_launch_rounded,
-                  title: 'Get started',
-                  description: 'Log in, set up your profile, and jump right in.',
+                  title: 'شروع کنید',
+                  description: 'وارد شوید، پروفایل خود را تنظیم کنید و بلافاصله شروع کنید.',
                 ),
                 TourPage(
                   icon: Icons.celebration_rounded,
-                  title: "You're ready",
-                  description: "Tap below to enter the app. You can always find settings from your profile.",
+                  title: "آماده‌اید",
+                  description: "برای ورود به برنامه، دکمهٔ زیر را بزنید. تنظیمات همیشه از طریق پروفایل شما در دسترس است.",
                 ),
               ],
-              onFinished: () => context.go('/'),
+              onFinished: () => context.go(_appmuseInitialRoute),
             ),
             state,
           ),
@@ -176,7 +177,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: '/settings',
               pageBuilder: (context, state) => _buildPageWithTransition(const SettingsScreen(), state),
             ),
-          // AI: Add more feature routes here
+          GoRoute(
+            path: '/community',
+            pageBuilder: (context, state) => _buildPageWithTransition(const CommunityScreen(), state),
+          ),
         ],
       ),
     ],
@@ -201,9 +205,9 @@ class _SplashScreen extends ConsumerWidget {
     // (which doesn't exist when AppConfig.authEnabled is false).
     ref.listen(authProvider, (prev, next) {
       if (next is Unauthenticated) {
-        context.go(AppConfig.authEnabled ? '/auth/login' : '/');
+        context.go(AppConfig.authEnabled ? '/auth/login' : _appmuseInitialRoute);
       } else if (next is Authenticated) {
-        context.go('/');
+        context.go(_appmuseInitialRoute);
       }
     });
     return const AnimatedSplash(title: appTitle);

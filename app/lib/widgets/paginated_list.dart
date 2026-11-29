@@ -6,12 +6,12 @@ import '../design/spacing.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds regenerate them as catalog lookups.
-const String _chromeNothingHereYet = 'Nothing here yet.';
-const String _chromeLoadMore = 'Load more';
-const String _chromeSomethingWentWrong = 'Something went wrong';
-const String _chromeRetry = 'Retry';
-const String _chromeFailedToLoadMore = 'Failed to load more';
-const String _chromeTapToRetry = 'Tap to retry';
+const String _chromeNothingHereYet = 'هنوز چیزی اینجا نیست.';
+const String _chromeLoadMore = 'بارگذاری بیشتر';
+const String _chromeSomethingWentWrong = 'مشکلی پیش آمد';
+const String _chromeRetry = 'تلاش دوباره';
+const String _chromeFailedToLoadMore = 'بارگذاری موارد بیشتر انجام نشد';
+const String _chromeTapToRetry = 'برای تلاش دوباره بزنید';
 
 /// Stable semantic hooks for tests and accessibility tooling. They deliberately
 /// identify behavior rather than copy, so changing the app language cannot

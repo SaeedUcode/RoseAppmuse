@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../config/app_config.dart';
 import '../providers/toast_provider.dart';
 import '../widgets/offline_banner.dart';
+import '../design/design_profile.dart';
+import '../l10n/appmuse_product_strings.dart';
 
 
 /// A single tab entry for the bottom navigation bar.
@@ -33,11 +35,11 @@ class MainShell extends StatelessWidget {
   // to false and MainShell renders the child directly — tabs are ignored.
   // Conditionals on AppConfig flags keep CRUD behavior identical to today
   // (both defaults true) while letting non-CRUD archetypes opt out of tabs.
+  // APPBUILDER-GENERATED-NAVIGATION
   static List<TabItem> get tabs => <TabItem>[
-        TabItem(icon: Icons.home, label: 'Home', path: '/'),
-        // AI: Add more tabs here (e.g., Workouts, Progress, Goals, etc.)
-        if (AppConfig.includeProfileTab)
-          TabItem(icon: Icons.person, label: 'Profile', path: '/profile'),
+        const TabItem(icon: Icons.home, label: 'خانه', path: '/'),
+        TabItem(icon: Icons.photo_outlined, label: AppmuseProductStrings.text('feature.community.nav'), path: '/community'),
+        const TabItem(icon: Icons.person, label: 'پروفایل', path: '/profile'),
       ];
 
   @override
@@ -56,6 +58,10 @@ class MainShell extends StatelessWidget {
         ),
         bottomNavigationBar: AppConfig.bottomNavEnabled
             ? NavigationBar(
+                elevation: DesignProfileTokens.elevation,
+                labelBehavior: DesignProfileTokens.alwaysShowNavigationLabels
+                    ? NavigationDestinationLabelBehavior.alwaysShow
+                    : NavigationDestinationLabelBehavior.onlyShowSelected,
                 selectedIndex: _currentIndex(context),
                 onDestinationSelected: (index) => _onTabTapped(context, index),
                 destinations: [
@@ -74,7 +80,7 @@ class MainShell extends StatelessWidget {
   int _currentIndex(BuildContext context) {
     final location = GoRouterState.of(context).uri.toString();
     for (var i = tabs.length - 1; i >= 0; i--) {
-      if (location.startsWith(tabs[i].path)) {
+      if (location == tabs[i].path || (tabs[i].path != '/' && location.startsWith('${tabs[i].path}/'))) {
         return i;
       }
     }

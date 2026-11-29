@@ -6,8 +6,8 @@ import '../design/spacing.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds rewrite them to catalog getters.
-const String _chromeRemoveBookmark = 'Remove bookmark';
-const String _chromeBookmark = 'Bookmark';
+const String _chromeRemoveBookmark = 'حذف نشانک';
+const String _chromeBookmark = 'نشانک';
 
 /// Typography-first article page. Renders [article] inside
 /// reading-optimized padding (24px horizontal, max 640px width on

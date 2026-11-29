@@ -4,18 +4,18 @@ import '../design/spacing.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds regenerate them as catalog lookups.
-const String _chromeEditProfile = 'Edit Profile';
-const String _chromeCancel = 'Cancel';
-const String _chromeSave = 'Save';
-const String _chromeChangePassword = 'Change Password';
-const String _chromeCurrentPassword = 'Current password';
-const String _chromeNewPassword = 'New password';
-const String _chromeConfirmNewPassword = 'Confirm new password';
-const String _chromePleaseFillInAllFields = 'Please fill in all fields';
-const String _chromeNewPasswordMustBeAtLeast8Characters = 'New password must be at least 8 characters';
-const String _chromePasswordsDoNotMatch = 'Passwords do not match';
-const String _chromeCurrentPasswordIsIncorrect = 'Current password is incorrect';
-const String _chromeDisplayName2 = 'Display name';
+const String _chromeEditProfile = 'ویرایش پروفایل';
+const String _chromeCancel = 'لغو';
+const String _chromeSave = 'ذخیره';
+const String _chromeChangePassword = 'تغییر رمز عبور';
+const String _chromeCurrentPassword = 'رمز عبور فعلی';
+const String _chromeNewPassword = 'رمز عبور جدید';
+const String _chromeConfirmNewPassword = 'تأیید رمز عبور جدید';
+const String _chromePleaseFillInAllFields = 'لطفاً همهٔ فیلدها را پر کنید';
+const String _chromeNewPasswordMustBeAtLeast8Characters = 'رمز عبور جدید باید حداقل ۸ نویسه باشد';
+const String _chromePasswordsDoNotMatch = 'رمزهای عبور یکسان نیستند';
+const String _chromeCurrentPasswordIsIncorrect = 'رمز عبور فعلی نادرست است';
+const String _chromeDisplayName2 = 'نام نمایشی';
 
 /// Shows an edit-profile dialog. Returns the updated name or null if cancelled.
 Future<String?> showEditProfileDialog(BuildContext context, {required String currentName}) {

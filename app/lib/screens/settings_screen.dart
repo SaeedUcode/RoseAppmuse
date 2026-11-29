@@ -13,30 +13,30 @@ import '../design/radii.dart';
 
 // Phrase-book chrome. Single-language builds translate these in place;
 // multi-locale builds regenerate them as catalog lookups.
-const String _chromeSettings = 'Settings';
-const String _chromeAppearance = 'Appearance';
-const String _chromeTheme = 'Theme';
-const String _chromeInteraction = 'Interaction';
-const String _chromeHapticFeedback = 'Haptic feedback';
-const String _chromeVibrationOnButtonPressesAndListSelection = 'Vibration on button presses and list selections';
-const String _chromeAccount = 'Account';
-const String _chromeLogOut = 'Log out';
-const String _chromeVersion = 'Version';
-const String _chromeCopySupportId = 'Copy support ID';
-const String _chromeFollowSystem = 'Follow system';
-const String _chromeLogOut2 = 'Log out?';
-const String _chromeSupportIdCopied = 'Support ID copied';
-const String _chromeAbout = 'About';
-const String _chromeLight = 'Light';
-const String _chromeDark = 'Dark';
-const String _chromeSendThisToSupport = 'Send this to support if something\'s wrong';
-const String _chromeYoullNeedToLogInAgain = 'You\'ll need to log in again to access your data.';
+const String _chromeSettings = 'تنظیمات';
+const String _chromeAppearance = 'ظاهر';
+const String _chromeTheme = 'پوسته';
+const String _chromeInteraction = 'تعامل';
+const String _chromeHapticFeedback = 'بازخورد لمسی';
+const String _chromeVibrationOnButtonPressesAndListSelection = 'لرزش هنگام فشردن دکمه‌ها و انتخاب از فهرست‌ها';
+const String _chromeAccount = 'حساب کاربری';
+const String _chromeLogOut = 'خروج';
+const String _chromeVersion = 'نسخه';
+const String _chromeCopySupportId = 'کپی شناسهٔ پشتیبانی';
+const String _chromeFollowSystem = 'مطابق سیستم';
+const String _chromeLogOut2 = 'خارج می‌شوید؟';
+const String _chromeSupportIdCopied = 'شناسهٔ پشتیبانی کپی شد';
+const String _chromeAbout = 'درباره';
+const String _chromeLight = 'روشن';
+const String _chromeDark = 'تیره';
+const String _chromeSendThisToSupport = 'اگر مشکلی هست، این را برای پشتیبانی بفرستید';
+const String _chromeYoullNeedToLogInAgain = 'برای دسترسی به داده‌هایتان باید دوباره وارد شوید.';
 
 /// Generic app-settings screen. The profile_*.dart variants handle
 /// identity/account/logout; this screen focuses on app-level preferences
 /// (theme, haptics, about) that don't belong on a stylised profile.
 ///
-/// Routed at `/settings`. Link from profile via a "Settings" tile.
+/// Routed at `/settings`. Link from profile via a "تنظیمات" tile.
 ///
 /// NOTE FOR AI: the copy below is in ENGLISH as the neutral default. During
 /// Todo 2 you MUST translate these strings to match the app's chosen

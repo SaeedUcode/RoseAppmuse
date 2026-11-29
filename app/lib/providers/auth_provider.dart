@@ -185,7 +185,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
     if (e is Exception) {
       return e.toString().replaceFirst('Exception: ', '');
     }
-    return 'An unexpected error occurred';
+    return 'خطای غیرمنتظره‌ای رخ داد';
   }
 }
 

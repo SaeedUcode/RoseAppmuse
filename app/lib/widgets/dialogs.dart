@@ -7,8 +7,8 @@ import '../design/spacing.dart';
 // multi-locale builds rewrite them to catalog getters. The labels default to
 // null so the declarations decide — a default parameter must be const and can
 // never carry the getter form.
-const String _chromeConfirm = 'Confirm';
-const String _chromeCancel = 'Cancel';
+const String _chromeConfirm = 'تأیید';
+const String _chromeCancel = 'لغو';
 
 /// Show a standard confirmation dialog. Returns `true` when the user
 /// confirms, `false` (or null on backdrop tap) otherwise.
@@ -23,7 +23,7 @@ const String _chromeCancel = 'Cancel';
 ///   context,
 ///   title: 'Delete list?',
 ///   message: 'The list and its items will be gone permanently.',
-///   confirmLabel: 'Delete',
+///   confirmLabel: 'حذف',
 ///   isDestructive: true,
 /// );
 /// if (ok == true) await delete();
@@ -74,8 +74,8 @@ Future<bool?> showConfirmDialog(
 ///
 /// ```dart
 /// showActionSheet(context, actions: [
-///   ActionSheetItem(icon: Icons.edit, label: 'Edit', onTap: _edit),
-///   ActionSheetItem(icon: Icons.delete, label: 'Delete',
+///   ActionSheetItem(icon: Icons.edit, label: 'ویرایش', onTap: _edit),
+///   ActionSheetItem(icon: Icons.delete, label: 'حذف',
 ///                   onTap: _delete, isDestructive: true),
 /// ]);
 /// ```

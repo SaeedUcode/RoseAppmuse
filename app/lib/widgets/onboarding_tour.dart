@@ -10,9 +10,9 @@ import '../design/spacing.dart';
 // multi-locale builds rewrite them to catalog getters. The label parameters
 // default to null so the declarations decide — a default parameter must be
 // const and can never carry the getter form.
-const String _chromeSkip = 'Skip';
-const String _chromeNext = 'Next';
-const String _chromeGetStarted = 'Get started';
+const String _chromeSkip = 'رد شدن';
+const String _chromeNext = 'بعدی';
+const String _chromeGetStarted = 'شروع کنید';
 
 /// One page in the onboarding tour. The AI fills [title], [description],
 /// and [icon] with content drawn from the brief (one card per key feature,
@@ -32,7 +32,7 @@ class TourPage {
 }
 
 /// Full-screen onboarding tour shown once after first login. Swipe or tap
-/// "Next" to advance; last page shows "Get started" which marks the tour
+/// "بعدی" to advance; last page shows "شروع کنید" which marks the tour
 /// as seen and pops back to the router (which redirects to home).
 ///
 /// Default pages are fallback placeholders — the AI should pass `pages:`
@@ -45,7 +45,7 @@ class TourPage {
 ///              description: 'Log workouts in seconds and watch progress.'),
 ///     TourPage(icon: Icons.group, title: 'Share with friends',
 ///              description: 'Invite a workout buddy and see their runs.'),
-///     TourPage(icon: Icons.celebration, title: "You're ready",
+///     TourPage(icon: Icons.celebration, title: "آماده‌اید",
 ///              description: "Let's go — tap to start your first workout."),
 ///   ],
 ///   onFinished: () => context.go('/'),
