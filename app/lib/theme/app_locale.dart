@@ -28,7 +28,7 @@ import 'package:flutter/widgets.dart';
 ///   - Danish:       `Locale('da', 'DK')`  + currency `'DKK'`
 ///   - Finnish:      `Locale('fi', 'FI')`  + currency `'EUR'`
 ///   - Polish:       `Locale('pl', 'PL')`  + currency `'PLN'`
-const Locale appLocale = Locale('en', 'US');
+const Locale appLocale = Locale('fa', 'FA');
 
 /// Every language this app ships, primary first.
 ///
